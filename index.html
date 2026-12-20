@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hayalevim Çelik Yapı İnşaat</title>
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #fff; }
+    main { width: min(420px, calc(100% - 32px)); text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 1.55rem; }
+    p { margin: 0 0 24px; color: #cbd5e1; }
+    nav { display: grid; gap: 12px; }
+    a { display: block; padding: 16px; border-radius: 14px; background: #2563eb; color: #fff; text-decoration: none; font-weight: 700; }
+    a:nth-child(2) { background: #16a34a; }
+    a:nth-child(3) { background: #334155; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="name">Hayalevim Çelik Yapı İnşaat</h1>
+    <p id="subtitle">Bize ulaşın</p>
+    <nav id="links"></nav>
+  </main>
+  <script>
+    fetch('./config.json', { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Bağlantı bilgileri yüklenemedi');
+        return response.json();
+      })
+      .then(config => {
+        document.getElementById('name').textContent = config.name;
+        document.getElementById('subtitle').textContent = config.subtitle || '';
+        const links = document.getElementById('links');
+        (config.links || []).forEach(item => {
+          const anchor = document.createElement('a');
+          anchor.href = item.url;
+          anchor.textContent = item.label;
+          anchor.rel = 'noopener';
+          if (/^https?:\/\//.test(item.url)) anchor.target = '_blank';
+          links.appendChild(anchor);
+        });
+      })
+      .catch(() => {
+        document.getElementById('links').innerHTML = '<a href="https://wa.me/905468321220">WhatsApp</a>';
+      });
+  </script>
+</body>
+</html>
